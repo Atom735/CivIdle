@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "outDir": "dist-injector",
+    "rootDir": "src/injector",
+    "strict": true,
+    "skipLibCheck": true,
+    "declaration": false
+  },
+  "include": [
+    "src/injector/**/*"
+  ],
+  "exclude": [
+    "src/web"
+  ]
+}

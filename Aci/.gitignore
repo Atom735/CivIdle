@@ -1,0 +1,6 @@
+node_modules/
+dist-injector/
+dist-web/
+aci.exe
+sea-prep.blob
+sea-config-legacy.json

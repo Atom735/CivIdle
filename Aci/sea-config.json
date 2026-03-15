@@ -1,0 +1,5 @@
+{
+  "main": "dist-injector/aci.sea.cjs",
+  "mainFormat": "commonjs",
+  "output": "aci.exe"
+}
