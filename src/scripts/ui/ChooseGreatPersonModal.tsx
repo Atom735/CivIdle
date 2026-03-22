@@ -146,7 +146,7 @@ export function ChooseGreatPersonModal({ permanent }: { permanent: boolean }): R
    );
 }
 
-function GreatPersonLevel({
+export function GreatPersonLevel({
    greatPerson,
    permanent,
 }: { greatPerson: GreatPerson; permanent: boolean }): React.ReactNode {

@@ -1,4 +1,4 @@
-let serverTimeOffset: number | null = null;
+export let serverTimeOffset: number | null = null;
 export function getServerNow(): number | null {
    if (serverTimeOffset === null) return null;
    return Date.now() + serverTimeOffset;

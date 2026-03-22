@@ -21,7 +21,7 @@ import type { ISceneContext } from "../utilities/SceneManager";
 import { Fonts } from "../visuals/Fonts";
 import { GridSize } from "./PlayerMapScene";
 
-const _cityCache = new Map<City, RenderTexture>();
+export const _cityCache = new Map<City, RenderTexture>();
 
 export class PlayerTile extends Container {
    private _buildingSprite: Sprite;

@@ -51,7 +51,7 @@ import { TableView } from "./TableView";
 import { WorkerScienceComponent } from "./WorkerScienceComponent";
 
 type Tab = "resources" | "buildings" | "empire";
-let savedStatisticsTab: Tab = "empire";
+export let savedStatisticsTab: Tab = "empire";
 
 export function StatisticsBuildingBody({
    gameState,
@@ -96,7 +96,7 @@ export function StatisticsBuildingBody({
    );
 }
 
-function EmpireTab({ gameState, xy }: IBuildingComponentProps): React.ReactNode {
+export function EmpireTab({ gameState, xy }: IBuildingComponentProps): React.ReactNode {
    const building = gameState.tiles.get(xy)?.building;
    if (!building) {
       return null;
@@ -311,9 +311,9 @@ function EmpireTab({ gameState, xy }: IBuildingComponentProps): React.ReactNode 
    );
 }
 
-let savedBuildingFilter = BuildingFilter.None;
+export let savedBuildingFilter = BuildingFilter.None;
 
-function BuildingTab({ gameState }: IBuildingComponentProps): React.ReactNode {
+export function BuildingTab({ gameState }: IBuildingComponentProps): React.ReactNode {
    const [buildingFilter, _setBuildingFilter] = useState<BuildingFilter>(savedBuildingFilter);
    const setBuildingFilter = (newFilter: BuildingFilter) => {
       _setBuildingFilter(newFilter);
@@ -462,9 +462,9 @@ function BuildingTab({ gameState }: IBuildingComponentProps): React.ReactNode {
    );
 }
 
-const resourceTabSortingState = { column: 0, asc: true };
-let savedResourceTierFilter = BuildingFilter.None;
-let savedResourceSearch = "";
+export const resourceTabSortingState = { column: 0, asc: true };
+export let savedResourceTierFilter = BuildingFilter.None;
+export let savedResourceSearch = "";
 
 export function ResourcesTab({ gameState }: IBuildingComponentProps): React.ReactNode {
    const [resourceTierFilter, _setResourceTierFilter] = useState<BuildingFilter>(savedResourceTierFilter);

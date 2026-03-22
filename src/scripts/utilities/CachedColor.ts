@@ -1,6 +1,6 @@
 import { Color, type ColorSource } from "pixi.js";
 
-const _cache = new Map<ColorSource, Color>();
+export const _cache = new Map<ColorSource, Color>();
 
 export function getColorCached(color: ColorSource): Color {
    const cached = _cache.get(color);

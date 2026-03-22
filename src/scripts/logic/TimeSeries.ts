@@ -1,4 +1,4 @@
-class TimeSeriesDefinition {
+export class TimeSeriesDefinition {
    tick: number[] = [];
    deltaTick: number[] = [];
 

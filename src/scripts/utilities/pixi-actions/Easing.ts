@@ -1,17 +1,17 @@
 export type EasingFunction = (progress: number) => number;
 
-const pow = Math.pow;
+export const pow = Math.pow;
 const sqrt = Math.sqrt;
-const sin = Math.sin;
-const cos = Math.cos;
-const PI = Math.PI;
+export const sin = Math.sin;
+export const cos = Math.cos;
+export const PI = Math.PI;
 const c1 = 1.70158;
 const c2 = c1 * 1.525;
 const c3 = c1 + 1;
 const c4 = (2 * PI) / 3;
 const c5 = (2 * PI) / 4.5;
 
-const bounceOut: EasingFunction = (x) => {
+export const bounceOut: EasingFunction = (x) => {
    const n1 = 7.5625;
    const d1 = 2.75;
    if (x < 1 / d1) {

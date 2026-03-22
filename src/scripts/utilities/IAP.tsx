@@ -7,14 +7,14 @@ import { client, getUser } from "../rpc/RPCClient";
 import { showModal, showToast } from "../ui/GlobalModal";
 import { SupporterPackModal } from "../ui/SupporterPackModal";
 
-let _product: CdvPurchase.Product | undefined;
+export let _product: CdvPurchase.Product | undefined;
 
 export function getProduct() {
    return _product;
 }
 
-const ProductId = "cividle_dlc1";
-const TransactionId = "CivIdleSupporterPackTransactionId";
+export const ProductId = "cividle_dlc1";
+export const TransactionId = "CivIdleSupporterPackTransactionId";
 
 export function initIAP() {
    if (!CdvPurchase || !CdvPurchase.store) {
@@ -74,7 +74,7 @@ export function initIAP() {
    CdvPurchase.store.initialize();
 }
 
-function setPurchased(purchased: boolean): void {
+export function setPurchased(purchased: boolean): void {
    getGameOptions().supporterPackPurchased = purchased;
    const user = getUser();
    if (user) {
@@ -84,7 +84,7 @@ function setPurchased(purchased: boolean): void {
    }
 }
 
-function showPurchaseModal(): void {
+export function showPurchaseModal(): void {
    if (getGameOptions().supporterPackPurchased) return;
    showModal(<SupporterPackModal />);
 }

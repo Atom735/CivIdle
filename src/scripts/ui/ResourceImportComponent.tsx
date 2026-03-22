@@ -42,7 +42,7 @@ import { RenderHTML } from "./RenderHTMLComponent";
 import { TableView } from "./TableView";
 import { WarningComponent } from "./WarningComponent";
 
-const resourceImportSortingState = { column: 1, asc: true };
+export const resourceImportSortingState = { column: 1, asc: true };
 
 export function ResourceImportComponent({ gameState, xy }: IBuildingComponentProps): React.ReactNode {
    const building = gameState.tiles.get(xy)?.building as IResourceImportBuildingData;

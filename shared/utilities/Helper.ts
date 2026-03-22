@@ -10,10 +10,10 @@ export interface IPointData {
 }
 
 // biome-ignore format:
-const NUMBER_SUFFIX_1 = ["","K","M","B","T","Qa","Qt","Sx","Sp","Oc","Nn","Dc","UDc","DDc","TDc","QaDc","QtDc","SxDc","SpDc","ODc","NDc","Vi","UVi","DVi","TVi","QaVi","QtVi","SxVi","SpVi","OcVi","NnVi","Tg","UTg","DTg","TTg","QaTg","QtTg","SxTg","SpTg","OcTg","NnTg","Qd","UQd","DQd","TQd","QaQd","QtQd","SxQd","SpQd","OcQd","NnQd","Qq","UQq","DQq","TQq","QaQq","QtQq","SxQq","SpQq","OcQq","NnQq","Sg"];
+export const NUMBER_SUFFIX_1 = ["","K","M","B","T","Qa","Qt","Sx","Sp","Oc","Nn","Dc","UDc","DDc","TDc","QaDc","QtDc","SxDc","SpDc","ODc","NDc","Vi","UVi","DVi","TVi","QaVi","QtVi","SxVi","SpVi","OcVi","NnVi","Tg","UTg","DTg","TTg","QaTg","QtTg","SxTg","SpTg","OcTg","NnTg","Qd","UQd","DQd","TQd","QaQd","QtQd","SxQd","SpQd","OcQd","NnQd","Qq","UQq","DQq","TQq","QaQq","QtQq","SxQq","SpQq","OcQq","NnQq","Sg"];
 
 // biome-ignore format:
-const NUMBER_SUFFIX_BIN = ["", "K", "M", "G", "T", "P", "E", "Z", "Y"];
+export const NUMBER_SUFFIX_BIN = ["", "K", "M", "G", "T", "P", "E", "Z", "Y"];
 
 // biome-ignore format:
 const NUMBER_SUFFIX_2 = ["","K","M","B","T","aa","bb","cc","dd","ee","ff","gg","hh","ii","jj","kk","ll","mm","nn","oo","pp","qq","rr","ss","tt","uu","vv","ww","xx","yy","zz","Aa","Bb","Cc","Dd","Ee","Ff","Gg","Hh","Ii","Jj","Kk","Ll","Mm","Nn","Oo","Pp","Qq","Rr","Ss","Tt","Uu","Vv","Ww","Xx","Yy","Zz","AA","BB","CC","DD","EE","FF","GG","HH","II","JJ","KK","LL","MM","NN","OO","PP","QQ","RR","SS","TT","UU","VV","WW","XX","YY","ZZ"];
@@ -37,11 +37,11 @@ export function escapeHtml(unsafe: string): string {
       .replace(/'/g, "&#039;");
 }
 
-function scientificFormat(num: number): string {
+export function scientificFormat(num: number): string {
    return num.toExponential(2).replace("00e+", "e").replace("0e+", "e").replace("e+", "e");
 }
 
-function humanFormat(num: number, suffix: string[]): string {
+export function humanFormat(num: number, suffix: string[]): string {
    let idx = 0;
    while (Math.abs(num) >= 1000) {
       num /= 1000;
@@ -85,7 +85,7 @@ export enum Rounding {
    Round = 2,
 }
 
-const FormatFunc: Record<Rounding, (v: number) => number> = {
+export const FormatFunc: Record<Rounding, (v: number) => number> = {
    [Rounding.Floor]: Math.floor,
    [Rounding.Ceil]: Math.ceil,
    [Rounding.Round]: Math.round,
@@ -303,7 +303,7 @@ export function mFilterOf<K, V>(obj: Map<K, V>, func: (key: K, value: V) => bool
    return result;
 }
 
-const pointToXyCache: Map<number, string> = new Map();
+export const pointToXyCache: Map<number, string> = new Map();
 
 export function pointToXy(point: IPointData): string {
    const hash = (point.x << 16) + point.y;
@@ -363,8 +363,8 @@ export function xyToTile(xy: string): Tile {
    return tile;
 }
 
-const xyHash: Map<Tile, number> = new Map();
-let xyCounter = 0;
+export const xyHash: Map<Tile, number> = new Map();
+export let xyCounter = 0;
 
 export function tileToHash(xy: Tile): number {
    let cached = xyHash.get(xy);
@@ -375,7 +375,7 @@ export function tileToHash(xy: Tile): number {
    return cached;
 }
 
-const xyToPointCache: Map<string, Readonly<IPointData>> = new Map();
+export const xyToPointCache: Map<string, Readonly<IPointData>> = new Map();
 
 export function xyToPoint(str: string): IPointData {
    const cached = xyToPointCache.get(str);
@@ -629,7 +629,7 @@ export function formatHM(t: number) {
    return `${hms[0]}h${pad(hms[1])}m`;
 }
 
-function pad(num: number) {
+export function pad(num: number) {
    return num < 10 ? `0${num}` : num;
 }
 

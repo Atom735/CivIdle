@@ -111,11 +111,11 @@ import { hasOpenModal, showModal } from "../ui/GlobalModal";
 import { Singleton } from "../utilities/Singleton";
 import { playAgeUp } from "../visuals/Sound";
 
-let votedBoost: IGetVotedBoostResponse | null = null;
-let lastVotedBoostUpdatedAt = 0;
-let lastFujiGeneratedAt = Date.now();
-let fujiTick = 0;
-let declareFriendshipAchievementUnlocked = false;
+export let votedBoost: IGetVotedBoostResponse | null = null;
+export let lastVotedBoostUpdatedAt = 0;
+export let lastFujiGeneratedAt = Date.now();
+export let fujiTick = 0;
+export let declareFriendshipAchievementUnlocked = false;
 
 export function onProductionComplete({ xy, offline }: { xy: Tile; offline: boolean }): void {
    const gs = getGameState();

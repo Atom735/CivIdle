@@ -64,7 +64,7 @@ App.addListener("appStateChange", ({ isActive }) => {
    }
 });
 
-let timeSinceLastTick = 0;
+export let timeSinceLastTick = 0;
 
 export function tickEveryFrame(gs: GameState, dt: number) {
    timeSinceLastTick = Math.min(timeSinceLastTick + dt, 1);
@@ -86,14 +86,14 @@ export function tickEveryFrame(gs: GameState, dt: number) {
       .forEach((tile) => transportAndConsumeResources(tile, resourceProduced, gs, false));
 }
 
-const heartbeatFreq = import.meta.env.DEV ? 10 : 60;
-const saveFreq = isSteam() ? 60 : 10;
+export const heartbeatFreq = import.meta.env.DEV ? 10 : 60;
+export const saveFreq = isSteam() ? 60 : 10;
 
-let tickTileQueue: Tile[] = [];
-let tickTileQueueSize = 0;
-const resourceProduced: IProduceResource[] = [];
+export let tickTileQueue: Tile[] = [];
+export let tickTileQueueSize = 0;
+export const resourceProduced: IProduceResource[] = [];
 
-let currentSessionTick = 0;
+export let currentSessionTick = 0;
 export function tickEverySecond(gs: GameState, offline: boolean) {
    // We should always tick when offline
    if (!offline && !shouldTick()) {
@@ -169,7 +169,7 @@ export function tickEverySecond(gs: GameState, offline: boolean) {
    }
 }
 
-function checkForAdvisors(gs: GameState) {
+export function checkForAdvisors(gs: GameState) {
    if (gs.tick % 10 !== 0) {
       return;
    }
@@ -187,11 +187,11 @@ function checkForAdvisors(gs: GameState) {
    });
 }
 
-let lastTickTime = Date.now();
-let hasShownAccountRankUpModal = false;
-let eligibleRank = AccountLevel.Tribune;
+export let lastTickTime = Date.now();
+export let hasShownAccountRankUpModal = false;
+export let eligibleRank = AccountLevel.Tribune;
 
-function postTickTiles(gs: GameState, offline: boolean) {
+export function postTickTiles(gs: GameState, offline: boolean) {
    produceResources(gs);
    tickPower(gs);
    Tick.next.happiness = calculateHappiness(gs);
@@ -289,7 +289,7 @@ RequestChooseGreatPerson.on(({ permanent }) => {
 export const useCurrentTick = makeObservableHook(CurrentTickChanged, () => Tick.current);
 export const useEligibleAccountRank = makeObservableHook(OnEligibleAccountRankUpdated, () => eligibleRank);
 
-function produceResources(gs: GameState) {
+export function produceResources(gs: GameState) {
    for (const a of resourceProduced) {
       const storage = gs.tiles.get(a.xy)?.building?.resources;
       if (storage) {

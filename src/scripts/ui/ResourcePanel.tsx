@@ -493,7 +493,7 @@ export function ResourcePanel(): React.ReactNode {
    );
 }
 
-function DeficitResources(): React.ReactNode {
+export function DeficitResources(): React.ReactNode {
    const gs = useGameState();
    const deficit = new Map<Material, number>();
    const { theoreticalInput, theoreticalOutput } = getResourceIO(gs);

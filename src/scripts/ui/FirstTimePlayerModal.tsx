@@ -19,7 +19,7 @@ import { PlayerFlagComponent } from "./TextureSprites";
 import { TutorialModal } from "./TutorialModal";
 import { WarningComponent } from "./WarningComponent";
 
-const SubmitEvent = new TypedEvent<void>();
+export const SubmitEvent = new TypedEvent<void>();
 
 export function FirstTimePlayerModal(): React.ReactNode {
    refreshOnTypedEvent(GameOptionsChanged);
@@ -73,7 +73,7 @@ export function FirstTimePlayerSettingsModal(): React.ReactNode {
    );
 }
 
-function FirstTimePlayerSettings({ submitEvent }: { submitEvent: TypedEvent<void> }): React.ReactNode {
+export function FirstTimePlayerSettings({ submitEvent }: { submitEvent: TypedEvent<void> }): React.ReactNode {
    const user = useUser();
    const [handle, setHandle] = useState(user?.handle ?? "");
    const [flag, setFlag] = useState(user?.flag ?? CountryCode.EARTH);

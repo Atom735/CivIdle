@@ -40,13 +40,13 @@ import { PendingClaimModal } from "./PendingClaimModal";
 import { RenderHTML } from "./RenderHTMLComponent";
 import { AccountLevelComponent, MiscTextureComponent, PlayerFlagComponent } from "./TextureSprites";
 
-const savedResourceWantFilters: Set<Material> = new Set();
-const savedResourceOfferFilters: Set<Material> = new Set();
-const savedAccountRanks: Set<string> = new Set();
-const savedPlayerFlags: Set<string> = new Set();
-let savedPlayerNameFilter = "";
-let savedMaxTradeAmountFilter = 0;
-const playerTradesSortingState: { column: keyof IClientTrade | "difference"; asc: boolean } = {
+export const savedResourceWantFilters: Set<Material> = new Set();
+export const savedResourceOfferFilters: Set<Material> = new Set();
+export const savedAccountRanks: Set<string> = new Set();
+export const savedPlayerFlags: Set<string> = new Set();
+export let savedPlayerNameFilter = "";
+export let savedMaxTradeAmountFilter = 0;
+export const playerTradesSortingState: { column: keyof IClientTrade | "difference"; asc: boolean } = {
    column: "buyResource",
    asc: true,
 };
@@ -56,7 +56,7 @@ export function filterPlayerName(playerName: string): void {
    savedPlayerNameFilter = playerName;
 }
 
-function clearSavedFilters() {
+export function clearSavedFilters() {
    savedResourceWantFilters.clear();
    savedResourceOfferFilters.clear();
    savedAccountRanks.clear();
@@ -343,7 +343,7 @@ export function PlayerTradeComponent({
    );
 }
 
-function PlayerTradeTableRow({
+export function PlayerTradeTableRow({
    trade,
    index,
    showModal,
@@ -480,7 +480,7 @@ function PlayerTradeTableRow({
    );
 }
 
-function PlayerTradeFilterModal({
+export function PlayerTradeFilterModal({
    hideModal,
    resources,
    applyFilters,

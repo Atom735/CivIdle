@@ -47,7 +47,7 @@ import { SelectChatChannelModal } from "./SelectChatChannelModal";
 import { ResourcesTab } from "./StatisticsBuildingBody";
 import { AccountLevelComponent, MiscTextureComponent, PlayerFlagComponent } from "./TextureSprites";
 
-const SetChatInput = new TypedEvent<{ channel: ChatChannel; getContent: (old: string) => string }>();
+export const SetChatInput = new TypedEvent<{ channel: ChatChannel; getContent: (old: string) => string }>();
 
 export function ChatPanel(): React.ReactNode {
    const options = useGameOptions();
@@ -148,7 +148,7 @@ export function ChatPanel(): React.ReactNode {
    );
 }
 
-const ChatWindow = memo(_ChatWindow, (prev, next) => {
+export const ChatWindow = memo(_ChatWindow, (prev, next) => {
    return (
       prev.channel === next.channel &&
       prev.show === next.show &&
@@ -158,7 +158,7 @@ const ChatWindow = memo(_ChatWindow, (prev, next) => {
    );
 });
 
-function _ChatWindow({
+export function _ChatWindow({
    show,
    channel,
    left,
@@ -238,9 +238,9 @@ function _ChatWindow({
    );
 }
 
-let helloWorldAchievementUnlocked = false;
+export let helloWorldAchievementUnlocked = false;
 
-function ChatInput({
+export function ChatInput({
    onChatSend,
    channel,
 }: { onChatSend: (message: string) => void; channel: ChatChannel }): React.ReactNode {
@@ -318,7 +318,7 @@ function ChatInput({
    );
 }
 
-function _ChatMessage({
+export function _ChatMessage({
    user,
    chat,
    onImageLoaded,
@@ -425,11 +425,11 @@ function _ChatMessage({
    );
 }
 
-const ChatMessage = memo(_ChatMessage, (prev, next) => {
+export const ChatMessage = memo(_ChatMessage, (prev, next) => {
    return prev.user === next.user && prev.chat === next.chat && prev.onImageLoaded === next.onImageLoaded;
 });
 
-function LatestMessage({ messages }: { messages: LocalChat[] }): React.ReactNode {
+export function LatestMessage({ messages }: { messages: LocalChat[] }): React.ReactNode {
    const options = useGameOptions();
    if (options.chatHideLatestMessage) {
       return null;
@@ -453,7 +453,7 @@ function LatestMessage({ messages }: { messages: LocalChat[] }): React.ReactNode
    return latestMessage;
 }
 
-const ChatMessageContent = memo(
+export const ChatMessageContent = memo(
    function ChatMessageContent({
       chat,
       onImageLoaded,

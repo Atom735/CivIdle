@@ -515,7 +515,7 @@ export function calculateTierAndPrice(log?: (val: string) => void) {
    }
 }
 
-function getBuildingUnlockTechSlow(building: Building): Tech | null {
+export function getBuildingUnlockTechSlow(building: Building): Tech | null {
    let key: Tech;
    for (key in Config.Tech) {
       if (Config.Tech[key].unlockBuilding?.includes(building)) {
@@ -547,7 +547,7 @@ function getBuildingUnlockTechSlow(building: Building): Tech | null {
    return null;
 }
 
-function getResourceUnlockTechs(res: Material): Tech[] {
+export function getResourceUnlockTechs(res: Material): Tech[] {
    const buildings = getBuildingsThatProduce(res);
    return buildings
       .flatMap((a) => {
@@ -560,7 +560,7 @@ function getResourceUnlockTechs(res: Material): Tech[] {
       .sort((a, b) => Config.Tech[a].column - Config.Tech[b].column);
 }
 
-function getDepositUnlockTech(deposit: Deposit): Tech {
+export function getDepositUnlockTech(deposit: Deposit): Tech {
    let key: Tech;
    for (key in Config.Tech) {
       if (Config.Tech[key].revealDeposit?.includes(deposit)) {
@@ -570,7 +570,7 @@ function getDepositUnlockTech(deposit: Deposit): Tech {
    throw new Error(`Deposit ${deposit} is not revealed by any technology, check TechDefinitions`);
 }
 
-function getOrderedTechThatProduce(res: Material): Tech[] {
+export function getOrderedTechThatProduce(res: Material): Tech[] {
    const tech: Tech[] = getBuildingsThatProduce(res).flatMap((b) => {
       const t = getBuildingUnlockTechSlow(b);
       return t ? [t] : [];

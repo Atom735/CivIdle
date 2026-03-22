@@ -3,9 +3,9 @@ import type { Building } from "../../../shared/definitions/BuildingDefinitions";
 import { Config } from "../../../shared/logic/Config";
 import type { IBuildingComponentProps } from "./BuildingPage";
 
-const WikipediaCache: Map<Building, string> = new Map();
+export const WikipediaCache: Map<Building, string> = new Map();
 
-function _BuildingWikipediaComponent({ gameState, xy }: IBuildingComponentProps): React.ReactNode {
+export function _BuildingWikipediaComponent({ gameState, xy }: IBuildingComponentProps): React.ReactNode {
    const type = gameState.tiles.get(xy)?.building?.type;
    if (!type) {
       return null;

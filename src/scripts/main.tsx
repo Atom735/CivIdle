@@ -47,7 +47,7 @@ if (isIOS() || isAndroid()) {
    initLiveUpdate().catch(console.error);
 }
 
-const routeChanged = new TypedEvent<RouteChangeEvent>();
+export const routeChanged = new TypedEvent<RouteChangeEvent>();
 createRoot(document.getElementById("ui-root")!).render(
    <>
       <TopLeftPanel />
@@ -59,8 +59,8 @@ createRoot(document.getElementById("ui-root")!).render(
    </>,
 );
 
-const canvas = document.getElementById("game-canvas");
-const mainBundle = {
+export const canvas = document.getElementById("game-canvas");
+export const mainBundle = {
    TextureBuilding,
    TexturePerson1,
    TexturePerson2,

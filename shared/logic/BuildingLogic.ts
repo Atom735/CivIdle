@@ -262,7 +262,7 @@ export function getMaxWarpStorage(gs: GameState): number {
 }
 
 // 1 hour
-const STORAGE_TO_PRODUCTION = 3600;
+export const STORAGE_TO_PRODUCTION = 3600;
 
 export function getStorageFor(xy: Tile, gs: GameState): IStorageResult {
    const accumulate = (prev: number, k: Material, v: number): number => {
@@ -558,7 +558,7 @@ export function getBuildingCost(building: BuildingCostInput): PartialTabulate<Ma
    return cost;
 }
 
-const totalBuildingCostCache: Map<number, Readonly<PartialTabulate<Material>>> = new Map();
+export const totalBuildingCostCache: Map<number, Readonly<PartialTabulate<Material>>> = new Map();
 
 export function getTotalBuildingCost(
    building: Omit<BuildingCostInput, "level">,
@@ -741,7 +741,7 @@ export function getBuildingLevelLabel(xy: Tile, gs: GameState): string {
    return String(b.level);
 }
 
-function getNextLevel(currentLevel: number, x: number) {
+export function getNextLevel(currentLevel: number, x: number) {
    return (Math.floor(currentLevel / x) + 1) * x;
 }
 
@@ -1051,7 +1051,7 @@ export function getWorkingBuilding(xy: Tile, gs: GameState): IBuildingData | nul
    return tile.building;
 }
 
-function hasDepositOnAnyTile(deposit: Deposit, tiles: Tile[], gs: GameState): boolean {
+export function hasDepositOnAnyTile(deposit: Deposit, tiles: Tile[], gs: GameState): boolean {
    for (const xy of tiles) {
       if (gs.tiles.get(xy)?.deposit[deposit]) {
          return true;
@@ -1379,7 +1379,7 @@ export function getCathedralOfBrasiliaResources(
    return { buildings, input: inputResources, output: outputResources, unused: unusedResources };
 }
 
-const WonderToGreatPerson: Partial<Record<Building, GreatPerson>> = {
+export const WonderToGreatPerson: Partial<Record<Building, GreatPerson>> = {
    InternationalSpaceStation: "WilliamShepherd",
    MarinaBaySands: "LeeKuanYew",
    PalmJumeirah: "EmmanuelleCharpentier",

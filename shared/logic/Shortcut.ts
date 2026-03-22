@@ -87,7 +87,7 @@ export const OnKeydown = new TypedEvent<KeyboardEvent>();
 
 document.addEventListener("keydown", OnKeydown.emit);
 
-const shortcuts: Partial<Record<Shortcut, () => void>> = {};
+export const shortcuts: Partial<Record<Shortcut, () => void>> = {};
 
 export function getShortcuts() {
    return shortcuts;

@@ -84,7 +84,7 @@ export function BuildingColorComponent({ gameState, xy }: IBuildingComponentProp
    );
 }
 
-function ResourceColor({ resource, buildingColor }: { resource: Material; buildingColor: string }) {
+export function ResourceColor({ resource, buildingColor }: { resource: Material; buildingColor: string }) {
    const r = Config.Material[resource];
    const gameOptions = useGameOptions();
    const gs = useGameState();

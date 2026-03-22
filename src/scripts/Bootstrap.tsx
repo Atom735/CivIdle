@@ -284,7 +284,7 @@ export function setCityOverride(gameState: GameState): void {
    });
 }
 
-function showOfflineProductionProgress(progress: number, routeTo: RouteTo): Promise<void> {
+export function showOfflineProductionProgress(progress: number, routeTo: RouteTo): Promise<void> {
    return new Promise((resolve) => {
       routeTo(LoadingPage, {
          stage: LoadingPageStage.OfflineProduction,
@@ -294,7 +294,7 @@ function showOfflineProductionProgress(progress: number, routeTo: RouteTo): Prom
    });
 }
 
-function verifyTextures(textures: Record<string, Texture>, city: City) {
+export function verifyTextures(textures: Record<string, Texture>, city: City) {
    forEach(Config.Building, (b, def) => {
       if (!getBuildingTexture(b, textures, city)) {
          console.warn(`Missing texture for building ${b}`);

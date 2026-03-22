@@ -17,7 +17,7 @@ export interface ISingleton {
    textures: Record<string, Texture>;
 }
 
-let singletons: ISingleton | null = null;
+export let singletons: ISingleton | null = null;
 
 export function initializeSingletons(s: ISingleton) {
    if (singletons != null) {

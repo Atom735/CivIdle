@@ -30,9 +30,9 @@ export class Store {
    }
 }
 
-let store: Store;
+export let store: Store;
 
-function getDefaultStore() {
+export function getDefaultStore() {
    if (!store) store = new Store();
    return store;
 }

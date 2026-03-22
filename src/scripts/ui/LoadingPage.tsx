@@ -94,7 +94,7 @@ export function LoadingPage({
    );
 }
 
-function ShowStage({
+export function ShowStage({
    name,
    stage,
    current,

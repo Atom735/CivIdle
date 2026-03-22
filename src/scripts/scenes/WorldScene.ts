@@ -60,13 +60,13 @@ import { Fonts } from "../visuals/Fonts";
 import { playError } from "../visuals/Sound";
 import { TileVisual } from "./TileVisual";
 
-let viewportCenter: IPointData | null = null;
-let viewportZoom: number | null = null;
+export let viewportCenter: IPointData | null = null;
+export let viewportZoom: number | null = null;
 
-const MARGIN = 200;
-const SELECTOR_ALPHA = 0.4;
-const HIGHLIGHT_ALPHA = 0.2;
-const ANIMATION_TIME = 0.2;
+export const MARGIN = 200;
+export const SELECTOR_ALPHA = 0.4;
+export const HIGHLIGHT_ALPHA = 0.2;
+export const ANIMATION_TIME = 0.2;
 
 export class WorldScene extends Scene {
    private _width!: number;

@@ -82,7 +82,7 @@ export function AboutModal(): React.ReactNode {
    );
 }
 
-function getWebglRenderInfo(): string {
+export function getWebglRenderInfo(): string {
    const { app } = Singleton().sceneManager.getContext();
    const gl = app.view.getContext("webgl2");
    if (!gl) {

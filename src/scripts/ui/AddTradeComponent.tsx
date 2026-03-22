@@ -29,7 +29,7 @@ import { playClick, playError, playKaching } from "../visuals/Sound";
 import { showToast } from "./GlobalModal";
 import { FormatNumber } from "./HelperComponents";
 
-const INPUT_WIDTH = 100;
+export const INPUT_WIDTH = 100;
 
 export function AddTradeComponent({ gameState }: { gameState: GameState }): React.ReactNode {
    const [showTrade, setShowTrade] = useState(false);

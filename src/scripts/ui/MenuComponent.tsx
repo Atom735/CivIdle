@@ -41,7 +41,7 @@ import { ThemePage } from "./ThemePage";
 
 type MenuItemOptions = "view" | "options" | "help" | null;
 
-function MenuButton({ name }: { name: string }): React.ReactNode {
+export function MenuButton({ name }: { name: string }): React.ReactNode {
    return (
       <>
          <span className="menu-hotkey">{name.substring(0, 1)}</span>
@@ -50,7 +50,7 @@ function MenuButton({ name }: { name: string }): React.ReactNode {
    );
 }
 
-function MenuItem({ check, children }: PropsWithChildren<{ check: boolean }>): React.ReactNode {
+export function MenuItem({ check, children }: PropsWithChildren<{ check: boolean }>): React.ReactNode {
    return (
       <>
          <svg
@@ -74,8 +74,8 @@ function MenuItem({ check, children }: PropsWithChildren<{ check: boolean }>): R
    );
 }
 
-const XmasImages = [Xmas1, Xmas2, Xmas3, Xmas4, Xmas5, Xmas6, Xmas7, Xmas8];
-const XmasImage = XmasImages[Math.floor(Math.random() * XmasImages.length)];
+export const XmasImages = [Xmas1, Xmas2, Xmas3, Xmas4, Xmas5, Xmas6, Xmas7, Xmas8];
+export const XmasImage = XmasImages[Math.floor(Math.random() * XmasImages.length)];
 
 export function MenuComponent(): React.ReactNode {
    const [active, setActive] = useState<MenuItemOptions>(null);

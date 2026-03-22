@@ -19,9 +19,9 @@ export function TopLeftPanel(): React.ReactNode {
    );
 }
 
-let clearHighlightPanel: (() => void) | undefined;
+export let clearHighlightPanel: (() => void) | undefined;
 
-function TutorialComponent(): React.ReactNode {
+export function TutorialComponent(): React.ReactNode {
    const gs = useGameState();
    const options = useGameOptions();
    if (!options.showTutorial) {
@@ -63,7 +63,7 @@ function TutorialComponent(): React.ReactNode {
    );
 }
 
-function TodoComponent(): React.ReactNode {
+export function TodoComponent(): React.ReactNode {
    const options = useGameOptions();
    const isFloating = useFloatingMode();
    if (options.showTutorial) {
@@ -81,7 +81,7 @@ function TodoComponent(): React.ReactNode {
    );
 }
 
-function TodoTab({ todo, disableClick }: { todo: Todo; disableClick: boolean }): React.ReactNode {
+export function TodoTab({ todo, disableClick }: { todo: Todo; disableClick: boolean }): React.ReactNode {
    const gs = useGameState();
    const options = useGameOptions();
    const config = Todo[todo];

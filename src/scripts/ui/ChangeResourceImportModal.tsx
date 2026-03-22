@@ -25,7 +25,7 @@ import { playError } from "../visuals/Sound";
 import { hideModal } from "./GlobalModal";
 import { FormatNumber } from "./HelperComponents";
 
-const LABEL_WIDTH = 150;
+export const LABEL_WIDTH = 150;
 
 export function ChangeResourceImportModal({
    building,

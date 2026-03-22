@@ -583,7 +583,7 @@ export function GameplayOptionPage(): React.ReactNode {
    );
 }
 
-function RegenerateGreatPersonImagesButton(): React.ReactNode {
+export function RegenerateGreatPersonImagesButton(): React.ReactNode {
    const [ongoing, setOngoing] = useState(false);
    return (
       <Tippy content={t(L.RegenerateGreatPersonPortraitsDesc)}>

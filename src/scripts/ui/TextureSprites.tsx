@@ -75,7 +75,7 @@ export const MiscTextureComponent = React.forwardRef<
    return <TextureSprite {...props} url={misc} name={`Misc_${props.name}`} ref={ref} />;
 });
 
-const TextureSprite = React.forwardRef<
+export const TextureSprite = React.forwardRef<
    HTMLDivElement,
    { name: string; url: string; scale?: number; width?: number; height?: number; style?: React.CSSProperties }
 >((props, ref) => {

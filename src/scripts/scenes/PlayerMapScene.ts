@@ -38,8 +38,8 @@ import { CustomAction } from "../utilities/pixi-actions/actions/CustomAction";
 import { findPathAsync, getOwnedTradeTile } from "./PathFinder";
 import { PlayerTile } from "./PlayerTile";
 
-let viewportCenter: IPointData | null = null;
-let viewportZoom: number | null = null;
+export let viewportCenter: IPointData | null = null;
+export let viewportZoom: number | null = null;
 
 export const GridSize = 100;
 

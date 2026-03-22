@@ -33,7 +33,7 @@ import { RenderHTML } from "./RenderHTMLComponent";
 import { TextWithHelp } from "./TextWithHelpComponent";
 import { WarningComponent } from "./WarningComponent";
 
-let ageState: TechAge | null = null;
+export let ageState: TechAge | null = null;
 
 export function ManagePermanentGreatPersonModal(props: { adaptiveOnly: boolean }): React.ReactNode {
    const [age, setAge] = useState<TechAge | null>(ageState);
@@ -210,7 +210,7 @@ export function ManagePermanentGreatPersonModal(props: { adaptiveOnly: boolean }
    );
 }
 
-function GreatPersonRow({ greatPerson }: { greatPerson: GreatPerson }): React.ReactNode {
+export function GreatPersonRow({ greatPerson }: { greatPerson: GreatPerson }): React.ReactNode {
    switch (Config.GreatPerson[greatPerson].type) {
       case GreatPersonType.Wildcard:
          return <GreatPersonWildcardRow greatPerson={greatPerson} />;
@@ -226,7 +226,7 @@ function GreatPersonRow({ greatPerson }: { greatPerson: GreatPerson }): React.Re
    }
 }
 
-function GreatPersonNormalRow({ greatPerson }: { greatPerson: GreatPerson }): React.ReactNode {
+export function GreatPersonNormalRow({ greatPerson }: { greatPerson: GreatPerson }): React.ReactNode {
    const options = useGameOptions();
    const gs = useGameState();
    const thisRun = gs.greatPeople[greatPerson];
@@ -323,7 +323,7 @@ function GreatPersonNormalRow({ greatPerson }: { greatPerson: GreatPerson }): Re
    );
 }
 
-function GreatPersonWildcardRow({ greatPerson }: { greatPerson: GreatPerson }): React.ReactNode {
+export function GreatPersonWildcardRow({ greatPerson }: { greatPerson: GreatPerson }): React.ReactNode {
    const options = useGameOptions();
    const permanent = options.greatPeople[greatPerson];
    const gs = useGameState();
@@ -398,7 +398,7 @@ function GreatPersonWildcardRow({ greatPerson }: { greatPerson: GreatPerson }): 
    );
 }
 
-function GreatPersonPromotionRow({ greatPerson }: { greatPerson: GreatPerson }): React.ReactNode {
+export function GreatPersonPromotionRow({ greatPerson }: { greatPerson: GreatPerson }): React.ReactNode {
    const options = useGameOptions();
    if (!options.greatPeople[greatPerson]) {
       options.greatPeople[greatPerson] = { amount: 0, level: 0 };
@@ -507,7 +507,7 @@ function GreatPersonPromotionRow({ greatPerson }: { greatPerson: GreatPerson }):
    );
 }
 
-function GreatPersonAdaptiveRow({ greatPerson }: { greatPerson: GreatPerson }): React.ReactNode {
+export function GreatPersonAdaptiveRow({ greatPerson }: { greatPerson: GreatPerson }): React.ReactNode {
    const options = useGameOptions();
    const gs = useGameState();
    const thisRun = gs.greatPeople[greatPerson];

@@ -18,7 +18,7 @@ export function isProfane(input: string): boolean {
    return badWordList.some((b) => normalized.includes(b));
 }
 
-const badWordList = [
+export const badWordList = [
    "ahole",
    "anus",
    "ash0le",
@@ -468,4 +468,4 @@ const badWordList = [
    "zabourah",
 ];
 
-const badWordSet = new Set(badWordList.map((m) => m.toLowerCase()));
+export const badWordSet = new Set(badWordList.map((m) => m.toLowerCase()));

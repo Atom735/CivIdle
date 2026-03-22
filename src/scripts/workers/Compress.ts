@@ -1,6 +1,6 @@
 import type { CompressMessage, Operation } from "./CompressWorker";
 
-const worker = new Worker(new URL("CompressWorker.ts", import.meta.url), {
+export const worker = new Worker(new URL("CompressWorker.ts", import.meta.url), {
    type: "module",
 });
 
@@ -9,9 +9,9 @@ interface IExecutor {
    reject: (error?: any) => void;
 }
 
-const pending: Record<number, IExecutor> = {};
+export const pending: Record<number, IExecutor> = {};
 
-let uniqueId = 0;
+export let uniqueId = 0;
 
 export function compress(data: Uint8Array): Promise<Uint8Array> {
    return processBuffer(data, "compress");
@@ -21,7 +21,7 @@ export function decompress(data: Uint8Array): Promise<Uint8Array> {
    return processBuffer(data, "decompress");
 }
 
-function processBuffer(data: Uint8Array, op: Operation): Promise<Uint8Array> {
+export function processBuffer(data: Uint8Array, op: Operation): Promise<Uint8Array> {
    const id = ++uniqueId;
    return new Promise<Uint8Array>((resolve, reject) => {
       pending[id] = { resolve, reject };

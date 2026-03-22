@@ -51,7 +51,7 @@ import { TextWithHelp } from "./TextWithHelpComponent";
 import { AccountLevelComponent, MiscTextureComponent, PlayerFlagComponent } from "./TextureSprites";
 import { WarningComponent } from "./WarningComponent";
 
-let _playTime = 0;
+export let _playTime = 0;
 
 export function PlayerHandleComponent() {
    const user = useUser();
@@ -178,7 +178,7 @@ export function PlayerHandleComponent() {
    );
 }
 
-function AccountDetails(): React.ReactNode {
+export function AccountDetails(): React.ReactNode {
    const [playTime, setPlayTime] = useState(0);
    const [showDetails, setShowDetails] = useState(false);
    const user = useUser();

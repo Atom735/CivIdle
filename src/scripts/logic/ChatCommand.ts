@@ -12,6 +12,7 @@ import {
    UserAttributes,
    type AccountLevel,
    type ChatChannel,
+   type IUser,
 } from "../../../shared/utilities/Database";
 import {
    clamp,
@@ -37,7 +38,7 @@ import { WorldScene } from "../scenes/WorldScene";
 import { Singleton } from "../utilities/Singleton";
 import { randomizeBuildingAndResourceColor } from "./ThemeColor";
 
-function requireDevelopment(): void {
+export function requireDevelopment(): void {
    if (!import.meta.env.DEV) {
       throw new Error("Command is only available for development");
    }
@@ -211,7 +212,7 @@ export async function handleChatCommand(command: string): Promise<void> {
             [
                JSON.stringify(user),
                "\nRelated:",
-               ...(await client.queryRelatedPlayers(parts[1])).map((u) => JSON.stringify(u)),
+               ...(await client.queryRelatedPlayers(parts[1])).map((u: IUser) => JSON.stringify(u)),
             ].join("\n"),
          );
          break;
@@ -220,7 +221,7 @@ export async function handleChatCommand(command: string): Promise<void> {
          const result = await client.listSpecialPlayers();
          const json = JSON.stringify(result);
          navigator.clipboard.writeText(json);
-         const rows = result.map((user) => {
+         const rows = result.map((user: IUser) => {
             const ev = user.heartbeatData?.empireValue ?? 0;
             const gp = user.heartbeatData?.greatPeopleLevel ?? 0;
             const clientTick = user.heartbeatData?.clientTick ?? 0;
@@ -327,7 +328,7 @@ export async function handleChatCommand(command: string): Promise<void> {
          const result = await client.getGreatPeopleLevelRank(safeParseInt(parts[1], 10));
          const json = JSON.stringify(result);
          navigator.clipboard.writeText(json);
-         const rows = result.map((user) => {
+         const rows = result.map((user: IUser) => {
             const gp = user.heartbeatData?.greatPeopleLevel ?? 0;
             return [
                user.handle.padEnd(16),
@@ -358,7 +359,7 @@ export async function handleChatCommand(command: string): Promise<void> {
          const result = await client.getEmpireValueRank(safeParseInt(parts[1], 10));
          const json = JSON.stringify(result);
          navigator.clipboard.writeText(json);
-         const rows = result.map((user) => {
+         const rows = result.map((user: IUser) => {
             const ev = user.heartbeatData?.empireValue ?? 0;
             return [
                user.handle.padEnd(16),
@@ -419,7 +420,7 @@ export async function handleChatCommand(command: string): Promise<void> {
          const mutedPlayers = await client.getMutedPlayers();
          addSystemMessage(
             `<code>${mutedPlayers
-               .map((m) => {
+               .map((m: { handle: string; time: number }) => {
                   return `${m.handle} muted until ${new Date(m.time).toLocaleString()}`;
                })
                .join("\n")}</code>`,
@@ -438,7 +439,7 @@ export async function handleChatCommand(command: string): Promise<void> {
          const mutedPlayers = await client.getSlowedPlayer();
          addSystemMessage(
             `<code>${mutedPlayers
-               .map((m) => {
+               .map((m: { handle: string; time: number; interval: number }) => {
                   const t = new Date(m.time).toLocaleString();
                   const i = Math.ceil(m.interval / SECOND);
                   return `${m.handle} slowed for ${i}s until ${t}`;

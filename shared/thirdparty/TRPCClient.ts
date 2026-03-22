@@ -57,7 +57,7 @@ export function rpcClient<T extends object>(options: RpcOptions) {
    ) as PromisifyMethods<T>;
 }
 
-async function fetchRequest(options: FetchOptions, method: string, params: any[]): Promise<any> {
+export async function fetchRequest(options: FetchOptions, method: string, params: any[]): Promise<any> {
    const id = Date.now();
    const headers = options?.getHeaders ? await options.getHeaders() : {};
    const res = await fetch(options.url, {

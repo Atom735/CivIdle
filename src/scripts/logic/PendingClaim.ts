@@ -5,7 +5,7 @@ import { client } from "../rpc/RPCClient";
 export const PendingClaims: IPendingClaim[] = [];
 export const RequestPendingClaimUpdate = new TypedEvent<void>();
 export const PendingClaimUpdated = new TypedEvent<void>();
-let pendingClaimRequestId = 0;
+export let pendingClaimRequestId = 0;
 
 RequestPendingClaimUpdate.on(() => {
    const requestId = ++pendingClaimRequestId;
@@ -14,7 +14,7 @@ RequestPendingClaimUpdate.on(() => {
          return;
       }
       PendingClaims.length = 0;
-      pendingClaims.forEach((pendingClaim) => {
+      pendingClaims.forEach((pendingClaim: IPendingClaim) => {
          PendingClaims.push(pendingClaim);
       });
       PendingClaimUpdated.emit();

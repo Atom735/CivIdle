@@ -1,4 +1,4 @@
-class AverageProvider {
+export class AverageProvider {
    private readonly _history: number[];
    private readonly _decayRatio: number;
 

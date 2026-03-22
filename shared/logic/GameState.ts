@@ -83,7 +83,7 @@ export class SavedGame {
    options = new GameOptions();
 }
 
-const DefaultThemeColors = {
+export const DefaultThemeColors = {
    InactiveBuildingAlpha: 0.5,
    TransportIndicatorAlpha: 0.5,
    ResearchBackground: "#1e2328",
@@ -376,7 +376,7 @@ export const LanguageToSteamLanguage: Record<keyof typeof Languages, string> = {
    zh_TW: "tchinese",
 } as const;
 
-let translatePercentage = 1;
+export let translatePercentage = 1;
 
 export function syncLanguage(l: Record<string, string>): void {
    let total = 0;
@@ -398,7 +398,7 @@ export function getTranslatedPercentage(): number {
    return translatePercentage;
 }
 
-const hours: number[] = [];
+export const hours: number[] = [];
 export function getTimeSeriesHour(gs: GameState): number[] {
    const hour = Math.floor(gs.tick / 3600);
    if (hours.length === hour) {

@@ -145,7 +145,7 @@ export function ConstructionPage({ tile }: { tile: ITileData }): React.ReactNode
    );
 }
 
-function EndConstructionComponent({ tile }: { tile: ITileData }): React.ReactNode {
+export function EndConstructionComponent({ tile }: { tile: ITileData }): React.ReactNode {
    const endConstruction = () => {
       if (tile.building?.status === "building") {
          delete tile.building;
@@ -167,7 +167,7 @@ function EndConstructionComponent({ tile }: { tile: ITileData }): React.ReactNod
    );
 }
 
-function CancelUpgradeComponent({ building }: { building: IBuildingData }): React.ReactNode {
+export function CancelUpgradeComponent({ building }: { building: IBuildingData }): React.ReactNode {
    const gs = useGameState();
 
    const cancelUpgrade = () => {

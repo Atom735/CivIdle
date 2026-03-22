@@ -119,7 +119,7 @@ export function UnexploredTilePage({ xy, gameState }: IBuildingComponentProps): 
    );
 }
 
-function canSendCartographer(gameState: GameState) {
+export function canSendCartographer(gameState: GameState) {
    return (
       gameState.unlockedTech.Exploration && getScienceAmount(gameState) >= getTechUnlockCost("Exploration")
    );

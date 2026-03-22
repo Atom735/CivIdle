@@ -8,7 +8,7 @@ export function t(str: string, substitutions?: Record<string, string | number>) 
    return `⚠️${str}`;
 }
 
-function transformPhrase(phrase: string, substitutions?: Record<string, any>) {
+export function transformPhrase(phrase: string, substitutions?: Record<string, any>) {
    if (typeof phrase !== "string") {
       throw new TypeError("Polyglot.transformPhrase expects argument #1 to be string");
    }

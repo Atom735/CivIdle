@@ -278,7 +278,7 @@ export function HeadquarterBuildingBody({
    );
 }
 
-function GreatPeopleComponent({
+export function GreatPeopleComponent({
    gameState,
    options,
 }: { gameState: GameState; options: GameOptions }): React.ReactNode {
@@ -420,7 +420,7 @@ function GreatPeopleComponent({
    );
 }
 
-function WonderComponent({ gameState }: { gameState: GameState }): React.ReactNode {
+export function WonderComponent({ gameState }: { gameState: GameState }): React.ReactNode {
    return (
       <fieldset>
          <legend>{t(L.Wonder)}</legend>
@@ -450,7 +450,7 @@ function WonderComponent({ gameState }: { gameState: GameState }): React.ReactNo
    );
 }
 
-function RebirthComponent({ gameState }: { gameState: GameState }): ReactNode {
+export function RebirthComponent({ gameState }: { gameState: GameState }): ReactNode {
    const extraGreatPeople = getRebirthGreatPeopleCount();
    return (
       <fieldset>

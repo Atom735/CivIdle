@@ -110,7 +110,7 @@ export function MapTileBonusComponent({ xy }: { xy: string }): React.ReactNode {
    );
 }
 
-function HighlightBuildings(): React.ReactNode {
+export function HighlightBuildings(): React.ReactNode {
    const [highlighted, setHighlighted] = useState<Set<Building>>(new Set());
    const buildings = new Set(TileBuildings.values());
    return (
@@ -156,7 +156,7 @@ function HighlightBuildings(): React.ReactNode {
    );
 }
 
-function TileBonusRefreshTime(): React.ReactNode {
+export function TileBonusRefreshTime(): React.ReactNode {
    refreshOnTypedEvent(GameStateChanged);
    return (
       <WarningComponent className="mb10" icon="info">
@@ -165,7 +165,7 @@ function TileBonusRefreshTime(): React.ReactNode {
    );
 }
 
-function _FindPlayerComponent(): React.ReactNode {
+export function _FindPlayerComponent(): React.ReactNode {
    const [search, setSearch] = useState("");
    const [results, setResults] = useState<Map<string, [string, IClientMapEntry]>>(new Map());
    return (
@@ -229,4 +229,4 @@ function _FindPlayerComponent(): React.ReactNode {
    );
 }
 
-const FindPlayerComponent = memo(_FindPlayerComponent);
+export const FindPlayerComponent = memo(_FindPlayerComponent);

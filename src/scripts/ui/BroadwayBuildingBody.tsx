@@ -15,7 +15,7 @@ import type { IBuildingComponentProps } from "./BuildingPage";
 import { BuildingValueComponent } from "./BuildingValueComponent";
 import { BuildingWikipediaComponent } from "./BuildingWikipediaComponent";
 
-let greatPeopleFilter = "";
+export let greatPeopleFilter = "";
 
 export function BroadwayBuildingBody({ gameState, xy }: IBuildingComponentProps): React.ReactNode {
    const building = gameState.tiles.get(xy)?.building as IGreatPeopleBuildingData;

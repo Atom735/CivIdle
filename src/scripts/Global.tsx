@@ -123,15 +123,15 @@ export function syncFontVariantNumeric(options: GameOptions): void {
    );
 }
 
-const SaveKey = "CivIdle";
-const SaveKeyNew = "CivIdleNew";
+export const SaveKey = "CivIdle";
+export const SaveKeyNew = "CivIdleNew";
 
 interface ISaveGameTask {
    resolve: () => void;
    reject: (err: any) => void;
 }
 
-const saveGameQueue: ISaveGameTask[] = [];
+export const saveGameQueue: ISaveGameTask[] = [];
 
 export async function saveGame(): Promise<void> {
    let resolve: (() => void) | null = null;
@@ -247,7 +247,7 @@ export function isGameDataCompatible(gs: SavedGame): boolean {
 export const useGameState = makeObservableHook(GameStateChanged, getGameState);
 export const useGameOptions = makeObservableHook(GameOptionsChanged, getGameOptions);
 
-let floatingMode = false;
+export let floatingMode = false;
 export const FloatingModeChanged = new TypedEvent<boolean>();
 FloatingModeChanged.on((mode) => {
    floatingMode = mode;

@@ -291,7 +291,7 @@ export function onBuildingComplete(xy: Tile): void {
    }
 }
 
-function checkCerneAbbasGiant(building: IBuildingData, gs: GameState) {
+export function checkCerneAbbasGiant(building: IBuildingData, gs: GameState) {
    if (Tick.current.specialBuildings.has("CerneAbbasGiant") && isWorldWonder(building.type)) {
       const candidates = rollGreatPeopleThisRun(
          new Set([getCurrentAge(gs)]),

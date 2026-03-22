@@ -178,7 +178,7 @@ export function ClaimTileComponent({ xy }: { xy: string }): React.ReactNode {
    );
 }
 
-function isAdjacentToOwnedOrOccupiedTile(userId: string, xy: string): boolean {
+export function isAdjacentToOwnedOrOccupiedTile(userId: string, xy: string): boolean {
    const playerMap = getPlayerMap();
    const point1 = xyToPoint(xy);
    for (const [key, value] of playerMap) {

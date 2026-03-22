@@ -29,7 +29,7 @@ export function BuildingConsumeComponent({ gameState, xy }: IBuildingComponentPr
    );
 }
 
-function ChooseResource({ gameState, xy }: IBuildingComponentProps): React.ReactNode {
+export function ChooseResource({ gameState, xy }: IBuildingComponentProps): React.ReactNode {
    const building = gameState.tiles.get(xy)?.building;
 
    if (building && (building.type === "CloneFactory" || building.type === "CloneLab")) {

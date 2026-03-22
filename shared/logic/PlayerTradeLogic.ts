@@ -16,7 +16,7 @@ import { Config } from "./Config";
 import type { GameState } from "./GameState";
 import { Tick } from "./TickLogic";
 
-const WorldMap = _WorldMap as Record<string, boolean>;
+export const WorldMap = _WorldMap as Record<string, boolean>;
 
 export function getUserTradePriceRange(user: IUser | null): number {
    if (!user) {

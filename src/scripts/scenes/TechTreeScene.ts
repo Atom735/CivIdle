@@ -23,15 +23,15 @@ import { Actions } from "../utilities/pixi-actions/Actions";
 import { Easing } from "../utilities/pixi-actions/Easing";
 import { Fonts } from "../visuals/Fonts";
 
-const BOX_WIDTH = 300;
-const BOX_HEIGHT = 100;
-const COLUMN_WIDTH = 500;
-const PAGE_HEIGHT = 1000;
-const HEADER_TOTAL_HEIGHT = 160;
-const HEADER_BOX_HEIGHT = 70;
-const FOOTER_SPACE = 60;
+export const BOX_WIDTH = 300;
+export const BOX_HEIGHT = 100;
+export const COLUMN_WIDTH = 500;
+export const PAGE_HEIGHT = 1000;
+export const HEADER_TOTAL_HEIGHT = 160;
+export const HEADER_BOX_HEIGHT = 70;
+export const FOOTER_SPACE = 60;
 
-const LINE_STYLE = {
+export const LINE_STYLE = {
    width: 2,
    cap: LINE_CAP.ROUND,
    join: LINE_JOIN.ROUND,

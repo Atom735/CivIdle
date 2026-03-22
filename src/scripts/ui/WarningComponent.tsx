@@ -5,7 +5,7 @@ import info from "../../images/info.png";
 import question from "../../images/question.png";
 import warning from "../../images/warning.png";
 
-const ICONS = {
+export const ICONS = {
    warning,
    error,
    info,

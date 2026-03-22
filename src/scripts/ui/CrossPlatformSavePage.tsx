@@ -17,7 +17,7 @@ import { TextWithHelp } from "./TextWithHelpComponent";
 import { TitleBarComponent } from "./TitleBarComponent";
 import { WarningComponent } from "./WarningComponent";
 
-let loadingState = false;
+export let loadingState = false;
 
 export function CrossPlatformSavePage(): React.ReactNode {
    const info = usePlatformInfo();
@@ -214,7 +214,7 @@ export function CrossPlatformSavePage(): React.ReactNode {
    );
 }
 
-function getPlatformName(platform: Platform | null | undefined): string {
+export function getPlatformName(platform: Platform | null | undefined): string {
    switch (platform) {
       case Platform.Android:
          return t(L.PlatformAndroid);

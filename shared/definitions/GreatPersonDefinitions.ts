@@ -2027,7 +2027,7 @@ export interface IGreatPersonDefinition {
    tick: (self: GreatPerson, level: number, source: string, flag: GreatPersonTickFlag) => void;
 }
 
-function greatPersonBoostDesc(self: IGreatPersonDefinition, level: number) {
+export function greatPersonBoostDesc(self: IGreatPersonDefinition, level: number) {
    if (!self.boost) {
       throw new Error("`greatPersonBoostDesc` requires `boost` to be defined");
    }
@@ -2038,7 +2038,7 @@ function greatPersonBoostDesc(self: IGreatPersonDefinition, level: number) {
    });
 }
 
-function tickGreatPersonBoost(self: GreatPerson, level: number, source: string, flag: GreatPersonTickFlag) {
+export function tickGreatPersonBoost(self: GreatPerson, level: number, source: string, flag: GreatPersonTickFlag) {
    const boost = Config.GreatPerson[self].boost;
    if (!boost) {
       throw new Error("`tickGreatPersonBoost` requires `boost` to be defined");
@@ -2060,7 +2060,7 @@ export enum GreatPersonTickFlag {
    Unstable = 1 << 0,
 }
 
-function boostOf(
+export function boostOf(
    def: Omit<IGreatPersonDefinition, "desc" | "tick" | "type"> &
       Pick<Required<IGreatPersonDefinition>, "boost">,
 ): IGreatPersonDefinition {

@@ -1,6 +1,6 @@
 import { Capacitor, registerPlugin } from "@capacitor/core";
 import { decode, encode } from "@msgpack/msgpack";
-import type { ServerImpl } from "../../../server/src/Server";
+import type { ServerImpl } from "./ServerRpcTypes";
 import type { Building } from "../../../shared/definitions/BuildingDefinitions";
 import WorldMap from "../../../shared/definitions/WorldMap.json";
 import { addPetraOfflineTime } from "../../../shared/logic/BuildingLogic";
@@ -57,8 +57,8 @@ import { makeObservableHook } from "../utilities/Hook";
 import { playBubble, playKaching } from "../visuals/Sound";
 import { SteamClient, isSteam } from "./SteamClient";
 
-let user: IUser | null = null;
-let platformInfo: IPlatformInfo | null = null;
+export let user: IUser | null = null;
+export let platformInfo: IPlatformInfo | null = null;
 
 export const OnUserChanged = new TypedEvent<IUser | null>();
 export const OnPlatformInfoChanged = new TypedEvent<IPlatformInfo | null>();
@@ -75,8 +75,8 @@ export interface GameCenterPlugin {
    getAuthTicket: () => Promise<{ ticket: string }>;
 }
 
-const PlayGames = registerPlugin<PlayGamesPlugin>("PlayGames");
-const GameCenter = registerPlugin<GameCenterPlugin>("GameCenter");
+export const PlayGames = registerPlugin<PlayGamesPlugin>("PlayGames");
+export const GameCenter = registerPlugin<GameCenterPlugin>("GameCenter");
 
 export interface IClientChat extends IChat {
    id: number;
@@ -84,15 +84,15 @@ export interface IClientChat extends IChat {
 
 export type LocalChat = IClientChat;
 
-let chatMessages: LocalChat[] = [];
-const trades: Map<string, IClientTrade> = new Map();
-const playerMap: Map<string, IClientMapEntry> = new Map();
+export let chatMessages: LocalChat[] = [];
+export const trades: Map<string, IClientTrade> = new Map();
+export const playerMap: Map<string, IClientMapEntry> = new Map();
 
 export function getPlayerMap(): Map<string, IClientMapEntry> {
    return playerMap;
 }
 
-let ws: WebSocket | null = null;
+export let ws: WebSocket | null = null;
 
 export function isConnected(): boolean {
    return ws?.readyState === WebSocket.OPEN;
@@ -117,7 +117,7 @@ export const client = rpcClient<ServerImpl>({
    },
 });
 
-function getServerAddress(): string {
+export function getServerAddress(): string {
    if (import.meta.env.DEV) {
       const url = new URLSearchParams(window.location.search);
       return url.get("server") ?? "ws://localhost:8000";
@@ -166,7 +166,7 @@ export function getUserLevel(): AccountLevel {
    return user?.level ?? AccountLevel.Tribune;
 }
 
-const _chatIds = new Map<ChatChannel | "System", number>();
+export const _chatIds = new Map<ChatChannel | "System", number>();
 
 export function addSystemMessage(message: string): void {
    showToast(message, Number.POSITIVE_INFINITY, "command");
@@ -181,8 +181,8 @@ export function clearSystemMessages(): void {
 export const TileBuildings: Map<string, Building> = new Map();
 export const OnTileBuildingsChanged = new TypedEvent<void>();
 
-const TileBuildingsSeed = "TileBuildingsSeed";
-let weekId = 0;
+export const TileBuildingsSeed = "TileBuildingsSeed";
+export let weekId = 0;
 
 export async function populateTileBuildings() {
    if (TileBuildings.size <= 0) {
@@ -208,13 +208,13 @@ export async function populateTileBuildings() {
 
 export const CLIENT_ID = "CIVIDLE_CLIENT_ID";
 
-let reconnect = 0;
-let requestId = 0;
+export let reconnect = 0;
+export let requestId = 0;
 // biome-ignore lint/complexity/noBannedTypes: <explanation>
-const rpcRequests: Record<number, { resolve: Function; reject: Function; time: number }> = {};
+export const rpcRequests: Record<number, { resolve: Function; reject: Function; time: number }> = {};
 
-let steamTicket: string | null = null;
-let steamTicketTime = 0;
+export let steamTicket: string | null = null;
+export let steamTicketTime = 0;
 
 export async function connectWebSocket(): Promise<IWelcomeMessage> {
    const platform = Capacitor.getPlatform();
@@ -475,7 +475,7 @@ export function reconnectWebSocket() {
    }
 }
 
-function retryConnect() {
+export function retryConnect() {
    setTimeout(reconnectWebSocket, Math.min(Math.pow(2, reconnect++) * SECOND, 16 * SECOND));
 }
 
@@ -489,7 +489,7 @@ export function convertOfflineTimeToWarp(w: IWelcomeMessage): void {
    }
 }
 
-function handleRpcResponse(response: any) {
+export function handleRpcResponse(response: any) {
    if (!response || !response.id) {
       throw new Error(`Invalid RPC Response received: ${response}`);
    }

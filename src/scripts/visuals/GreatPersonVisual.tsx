@@ -11,7 +11,7 @@ import type { ISceneContext } from "../utilities/SceneManager";
 import { Singleton } from "../utilities/Singleton";
 import { Fonts } from "./Fonts";
 
-function makeText(text: string, font: string, size: number, tint: number) {
+export function makeText(text: string, font: string, size: number, tint: number) {
    if (containsNonASCII(text)) {
       return new Text(text, {
          fontFamily: "serif",
@@ -26,7 +26,7 @@ function makeText(text: string, font: string, size: number, tint: number) {
    });
 }
 
-function makeTextAutoSize(text: string, font: string, size: number, tint: number, maxWidth: number) {
+export function makeTextAutoSize(text: string, font: string, size: number, tint: number, maxWidth: number) {
    let result = makeText(text, font, size, tint);
    while (result.width > maxWidth) {
       result = makeText(text, font, --size, tint);
@@ -98,7 +98,7 @@ export function greatPersonSprite(greatPerson: GreatPerson, context: ISceneConte
    return container;
 }
 
-const cacheStore = new Store("cividle-great-person", "keyval");
+export const cacheStore = new Store("cividle-great-person", "keyval");
 
 interface IGreatPersonImage {
    build: number;
@@ -116,7 +116,7 @@ export async function clearGreatPersonImageCache(): Promise<void> {
    await idbClear(cacheStore);
 }
 
-async function greatPersonImage(greatPerson: GreatPerson, context: ISceneContext): Promise<Blob> {
+export async function greatPersonImage(greatPerson: GreatPerson, context: ISceneContext): Promise<Blob> {
    const cache = await idbGet<IGreatPersonImage>(greatPerson, cacheStore);
    if (cache?.build === getBuildNumber()) {
       return cache.image;
@@ -149,9 +149,9 @@ interface GreatPersonImageProps extends React.HTMLAttributes<HTMLElement> {
    greatPerson: GreatPerson;
 }
 
-const queue = new PromiseQueue<Blob>(1);
+export const queue = new PromiseQueue<Blob>(1);
 
-function _GreatPersonImage({ greatPerson, ...htmlProps }: GreatPersonImageProps): React.ReactNode {
+export function _GreatPersonImage({ greatPerson, ...htmlProps }: GreatPersonImageProps): React.ReactNode {
    const imgRef = useRef<HTMLImageElement>(null);
    useEffect(() => {
       queue

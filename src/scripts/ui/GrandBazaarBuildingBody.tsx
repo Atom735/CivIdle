@@ -39,7 +39,7 @@ interface IGrandBazaarMarketData {
    buyAmount: number;
 }
 
-function calculateTradeValue(item: IGrandBazaarMarketData): number {
+export function calculateTradeValue(item: IGrandBazaarMarketData): number {
    return (
       (item.buyAmount * Config.MaterialPrice[item.buyResource]!) /
          (item.sellAmount * Config.MaterialPrice[item.sellResource]!) -
@@ -47,13 +47,13 @@ function calculateTradeValue(item: IGrandBazaarMarketData): number {
    );
 }
 
-let savedBuyResourceFilter: Material | null = null;
-let savedSellResourceFilter: Material | null = null;
-let savedNameResourceFilter = "";
-let savedNameBuyFilter = true;
-let savedNameSellFilter = true;
+export let savedBuyResourceFilter: Material | null = null;
+export let savedSellResourceFilter: Material | null = null;
+export let savedNameResourceFilter = "";
+export let savedNameBuyFilter = true;
+export let savedNameSellFilter = true;
 
-function TradesTab({
+export function TradesTab({
    allMarketTrades,
    availableResourcesSet,
    gs,
@@ -315,7 +315,7 @@ function TradesTab({
    );
 }
 
-function ActiveTradesTab({
+export function ActiveTradesTab({
    allMarketTrades,
    gs,
 }: { allMarketTrades: IGrandBazaarMarketData[]; gs: GameState }): React.ReactNode {

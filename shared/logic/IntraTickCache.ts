@@ -35,7 +35,7 @@ import type {
 } from "./Tile";
 import { Transports } from "./Transports";
 
-class IntraTickCache {
+export class IntraTickCache {
    revealedDeposits: PartialSet<Deposit> | undefined;
    unlockedBuildings: PartialSet<Building> | undefined;
    unlockedResources: PartialSet<Material> | undefined;
@@ -60,7 +60,7 @@ export interface IResourceIO {
    actualOutput: Map<Material, number>;
 }
 
-let _cache = new IntraTickCache();
+export let _cache = new IntraTickCache();
 
 export function clearIntraTickCache(): void {
    _cache = new IntraTickCache();
@@ -384,7 +384,7 @@ export function unlockedResources(gs: GameState, ...include: Material[]): Partia
    return result;
 }
 
-let grid: IGrid | null = null;
+export let grid: IGrid | null = null;
 
 export function getCitySize(gs: GameState): number {
    if (!Number.isFinite(gs.mapSize) || gs.mapSize <= 0) {

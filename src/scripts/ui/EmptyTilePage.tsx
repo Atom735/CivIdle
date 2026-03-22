@@ -44,9 +44,9 @@ import { TextWithHelp } from "./TextWithHelpComponent";
 import { BuildingSpriteComponent } from "./TextureSprites";
 import { TitleBarComponent } from "./TitleBarComponent";
 
-let lastBuild: Building | null = null;
-let savedFilter = BuildingFilter.None;
-const savedSorting = { column: 0, asc: true };
+export let lastBuild: Building | null = null;
+export let savedFilter = BuildingFilter.None;
+export const savedSorting = { column: 0, asc: true };
 
 export function EmptyTilePage({ tile }: { tile: ITileData }): React.ReactNode {
    const gs = useGameState();
@@ -482,7 +482,7 @@ export function EmptyTilePage({ tile }: { tile: ITileData }): React.ReactNode {
    );
 }
 
-function BuildingInfoComponent({ building }: { building: Building }): React.ReactNode {
+export function BuildingInfoComponent({ building }: { building: Building }): React.ReactNode {
    const buildCost = getBuildingCost({
       type: building,
       level: 0,
@@ -557,7 +557,7 @@ function BuildingInfoComponent({ building }: { building: Building }): React.Reac
    );
 }
 
-function _BuildingGridItem({
+export function _BuildingGridItem({
    building,
    buildCount,
    onClick,
@@ -607,7 +607,7 @@ function _BuildingGridItem({
    );
 }
 
-const BuildingGridItem = memo(_BuildingGridItem, (prev, next) => {
+export const BuildingGridItem = memo(_BuildingGridItem, (prev, next) => {
    return (
       prev.building === next.building &&
       prev.buildCount === next.buildCount &&

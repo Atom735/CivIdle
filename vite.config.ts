@@ -21,6 +21,7 @@ export default defineConfig(({ command }) => {
          host: true,
       },
       build: {
+         minify: true,
          sourcemap: true,
          target: "es2015",
       },

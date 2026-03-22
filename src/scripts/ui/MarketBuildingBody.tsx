@@ -34,7 +34,7 @@ import { FormatNumber } from "./HelperComponents";
 import { TableView } from "./TableView";
 import { TextWithHelp } from "./TextWithHelpComponent";
 
-const marketSortingState = { column: 0, asc: true };
+export const marketSortingState = { column: 0, asc: true };
 
 export function MarketBuildingBody({ gameState, xy }: IBuildingComponentProps): React.ReactNode {
    const building = gameState.tiles.get(xy)?.building as IMarketBuildingData;

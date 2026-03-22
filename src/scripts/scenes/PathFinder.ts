@@ -39,7 +39,7 @@ export function buildPathfinderGrid() {
 OnPlayerMapChanged.on(buildPathfinderGrid);
 RequestPathFinderGridUpdate.on(buildPathfinderGrid);
 
-function getTotalCost(path: IPointData[], grid: number[]): number {
+export function getTotalCost(path: IPointData[], grid: number[]): number {
    if (path.length === 0) {
       return Number.POSITIVE_INFINITY;
    }
@@ -52,10 +52,10 @@ function getTotalCost(path: IPointData[], grid: number[]): number {
    }, 0);
 }
 
-const pathFinderWorker = new Worker(new URL("./PathFinderWorker.ts", import.meta.url), { type: "module" });
+export const pathFinderWorker = new Worker(new URL("./PathFinderWorker.ts", import.meta.url), { type: "module" });
 
-let requestId = 0;
-const rpcRequests: Record<number, { resolve: (v: any) => void; reject: (e: any) => void; time: number }> = {};
+export let requestId = 0;
+export const rpcRequests: Record<number, { resolve: (v: any) => void; reject: (e: any) => void; time: number }> = {};
 
 export const worker = rpcClient<PathFinderWorker>({
    request: (method: string, params: any[]) => {

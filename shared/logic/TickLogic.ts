@@ -23,7 +23,7 @@ export interface IResourceImportBuildingIndex {
    usedStoragePercentage: number;
 }
 
-interface ITickData {
+export interface ITickData {
    buildingMultipliers: Map<Building, MultiplierWithSource[]>;
    tileMultipliers: Map<Tile, MultiplierWithSource[]>;
    unlockedBuildings: Set<Building>;
@@ -149,7 +149,7 @@ export const Tick = {
    next: EmptyTickData(),
 };
 
-interface IMultiplier {
+export interface IMultiplier {
    output: number;
    worker: number;
    storage: number;

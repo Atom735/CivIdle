@@ -156,7 +156,7 @@ export function completeTransport(targetBuilding: IBuildingData, resource: Mater
    }
 }
 
-function tickTransport(transport: ITransportationDataV2, grid: IGrid): boolean {
+export function tickTransport(transport: ITransportationDataV2, grid: IGrid): boolean {
    const totalTick = grid.distanceTile(transport.fromXy, transport.toXy);
 
    // TODO: This needs to be double checked when fuel is implemented!
@@ -214,7 +214,7 @@ export function getSortedTiles(gs: GameState): [Tile, IBuildingData][] {
    });
 }
 
-const resourceSet = new Set<Material>();
+export const resourceSet = new Set<Material>();
 
 export function transportAndConsumeResources(
    xy: Tile,
@@ -715,7 +715,7 @@ export function transportAndConsumeResources(
    OnBuildingProductionComplete.emit({ xy, offline });
 }
 
-function tickWarehouseAutopilot(
+export function tickWarehouseAutopilot(
    warehouse: IWarehouseBuildingData,
    xy: Tile,
    transportSourceCache: boolean,
@@ -800,7 +800,7 @@ export function hashTileAndRes(xy: Tile, res: Material): TileAndRes {
    return (tileToHash(xy) << 12) | Config.MaterialHash[res]!;
 }
 
-const _transportSourceCache = new Map<TileAndRes, Tile[]>();
+export const _transportSourceCache = new Map<TileAndRes, Tile[]>();
 
 export function clearTransportSourceCache(): void {
    _transportSourceCache.clear();
@@ -1004,7 +1004,7 @@ export function addLevelBoost(building: Building, value: number, source: string,
    });
 }
 
-function getPriceId() {
+export function getPriceId() {
    return Math.floor(Date.now() / HOUR);
 }
 

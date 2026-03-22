@@ -11,7 +11,7 @@ import { clamp, lerp, sizeOf } from "../../../shared/utilities/Helper";
 import { lerpVector2, v2 } from "../../../shared/utilities/Vector2";
 import type { SceneLifecycle } from "./SceneManager";
 
-const DEAD_ZONE_SQR = 25;
+export const DEAD_ZONE_SQR = 25;
 
 export class Camera extends Container implements SceneLifecycle {
    constructor(private app: Application) {

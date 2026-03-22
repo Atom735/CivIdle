@@ -1,6 +1,6 @@
 import { actions } from "./ActionStorage";
 
-let id = 0;
+export let id = 0;
 
 export abstract class Action {
    public done = false;

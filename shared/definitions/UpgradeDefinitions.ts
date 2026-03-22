@@ -15,7 +15,7 @@ import { GreatPersonTickFlag } from "./GreatPersonDefinitions";
 import type { IUpgradeDefinition } from "./ITechDefinition";
 import type { Tech } from "./TechDefinitions";
 
-const Buildings = deepFreeze(new BuildingDefinitions());
+export const Buildings = deepFreeze(new BuildingDefinitions());
 
 export class UpgradeDefinitions {
    Cultivation1: IUpgradeDefinition = {

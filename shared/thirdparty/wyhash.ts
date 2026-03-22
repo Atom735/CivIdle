@@ -1,4 +1,4 @@
-function _mul64(x: bigint, y: bigint): [bigint, bigint] {
+export function _mul64(x: bigint, y: bigint): [bigint, bigint] {
    x = BigInt.asUintN(64, x);
    y = BigInt.asUintN(64, y);
 
@@ -21,14 +21,14 @@ function _mul64(x: bigint, y: bigint): [bigint, bigint] {
    return [hi, lo];
 }
 
-function _wymix(a: bigint, b: bigint): bigint {
+export function _wymix(a: bigint, b: bigint): bigint {
    a = BigInt.asUintN(64, a);
    b = BigInt.asUintN(64, b);
    [b, a] = _mul64(a, b);
    return BigInt.asUintN(64, a ^ b);
 }
 
-function _wyr8(p: Uint8Array, offset: number): bigint {
+export function _wyr8(p: Uint8Array, offset: number): bigint {
    return BigInt.asUintN(
       64,
       BigInt(p[offset + 0]!) |
@@ -42,7 +42,7 @@ function _wyr8(p: Uint8Array, offset: number): bigint {
    );
 }
 
-function _wyr4(p: Uint8Array, offset: number): bigint {
+export function _wyr4(p: Uint8Array, offset: number): bigint {
    return BigInt.asUintN(
       64,
       BigInt(p[offset + 0]!) |
@@ -52,7 +52,7 @@ function _wyr4(p: Uint8Array, offset: number): bigint {
    );
 }
 
-function _wyr3(p: Uint8Array, offset: number, k: number): bigint {
+export function _wyr3(p: Uint8Array, offset: number, k: number): bigint {
    return BigInt.asUintN(
       64,
       BigInt.asUintN(64, BigInt.asUintN(64, BigInt(p[offset + 0]!)) << BigInt(16)) |
@@ -61,14 +61,14 @@ function _wyr3(p: Uint8Array, offset: number, k: number): bigint {
    );
 }
 
-const _wyp: [bigint, bigint, bigint, bigint] = [
+export const _wyp: [bigint, bigint, bigint, bigint] = [
    BigInt("0xa0761d6478bd642f"),
    BigInt("0xe7037ed1a0b428db"),
    BigInt("0x8ebc6af09c88c6e3"),
    BigInt("0x589965cc75374cc3"),
 ];
 
-function _wyhash(key: Uint8Array, seed: bigint, secret: [bigint, bigint, bigint, bigint]): bigint {
+export function _wyhash(key: Uint8Array, seed: bigint, secret: [bigint, bigint, bigint, bigint]): bigint {
    let p = 0;
    const len = key.length;
    seed ^= secret[0];

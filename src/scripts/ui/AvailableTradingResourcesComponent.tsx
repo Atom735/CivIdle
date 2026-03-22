@@ -16,7 +16,7 @@ import { showToast } from "./GlobalModal";
 import { TableView } from "./TableView";
 import { WarningComponent } from "./WarningComponent";
 
-const availableTradingResourcesSortingState = { column: 0, asc: true };
+export const availableTradingResourcesSortingState = { column: 0, asc: true };
 
 export function AvailableTradingResourcesComponent(): React.ReactNode {
    const myXy = getOwnedTradeTile();
@@ -71,7 +71,7 @@ export function AvailableTradingResourcesComponent(): React.ReactNode {
    );
 }
 
-function TableRowComponent({
+export function TableRowComponent({
    resource,
    amount,
    gameState,

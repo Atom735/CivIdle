@@ -5,8 +5,8 @@ import { TypedEvent } from "../../../shared/utilities/TypedEvent";
 import { useTypedEvent } from "../utilities/Hook";
 import { html } from "./RenderHTMLComponent";
 
-const showModalEvent = new TypedEvent<ReactNode>();
-const hideModalEvent = new TypedEvent<void>();
+export const showModalEvent = new TypedEvent<ReactNode>();
+export const hideModalEvent = new TypedEvent<void>();
 
 export function showModal(modal: ReactNode): void {
    showModalEvent.emit(modal);
@@ -20,7 +20,7 @@ export function hasOpenModal(): boolean {
    return _hasOpenModal;
 }
 
-let _hasOpenModal = false;
+export let _hasOpenModal = false;
 
 export function GlobalModal(): React.ReactNode {
    const [content, setContent] = useState<ReactNode>(null);
@@ -46,8 +46,8 @@ export function GlobalModal(): React.ReactNode {
    );
 }
 
-const showToastEvent = new TypedEvent<{ timeout: number; content: string; className?: string }>();
-const hideToastEvent = new TypedEvent<void>();
+export const showToastEvent = new TypedEvent<{ timeout: number; content: string; className?: string }>();
+export const hideToastEvent = new TypedEvent<void>();
 
 export function showToast(content: string, timeout = 5000, className?: string): void {
    showToastEvent.emit({ content, timeout, className });
@@ -60,7 +60,7 @@ export function hideToast(): void {
    hideToastEvent.emit();
 }
 
-let toastTimeout = 0;
+export let toastTimeout = 0;
 
 export function GlobalToast(): React.ReactNode {
    const [content, setContent] = useState<string | null>(null);

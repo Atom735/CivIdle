@@ -9,17 +9,17 @@ import { TraditionDefinitions } from "../definitions/TraditionDefinitions";
 import { UpgradeDefinitions } from "../definitions/UpgradeDefinitions";
 import type { PartialTabulate } from "../utilities/TypeDefinitions";
 
-const BuildingTier: PartialTabulate<Building> = {};
-const BuildingTech: Partial<Record<Building, Tech>> = {};
-const BuildingTechAge: Partial<Record<Building, TechAge>> = {};
-const BuildingCity: Partial<Record<Building, City>> = {};
+export const BuildingTier: PartialTabulate<Building> = {};
+export const BuildingTech: Partial<Record<Building, Tech>> = {};
+export const BuildingTechAge: Partial<Record<Building, TechAge>> = {};
+export const BuildingCity: Partial<Record<Building, City>> = {};
 
-const MaterialTier: PartialTabulate<Material> = {};
-const MaterialPrice: PartialTabulate<Material> = {};
-const MaterialTech: PartialTabulate<Material> = {};
+export const MaterialTier: PartialTabulate<Material> = {};
+export const MaterialPrice: PartialTabulate<Material> = {};
+export const MaterialTech: PartialTabulate<Material> = {};
 
-const BuildingHash: PartialTabulate<Building> = {};
-const MaterialHash: PartialTabulate<Material> = {};
+export const BuildingHash: PartialTabulate<Building> = {};
+export const MaterialHash: PartialTabulate<Material> = {};
 
 export const Config = {
    Building: new BuildingDefinitions(),
